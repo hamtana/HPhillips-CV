@@ -8,7 +8,7 @@
     left=2 cm, % seperation between body and page edge from the left
     right=2 cm, % seperation between body and page edge from the right
     footskip=1.0 cm, % seperation between body and footer
-    % showframe % for debugging 
+    % showframe % for debugging
 ]{geometry} % for adjusting page geometry
 \usepackage{titlesec} % for customizing section titles
 \usepackage{tabularx} % for making tables with fixed width columns
@@ -37,14 +37,12 @@
 
 % Ensure that generate pdf is machine readable/ATS parsable:
 \ifPDFTeX
-    \input{glyphtounicode}
-    \pdfgentounicode=1
-    % \usepackage[T1]{fontenc} % this breaks sb2nov
-    \usepackage[utf8]{inputenc}
-    \usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% \usepackage[T1]{fontenc} % this breaks sb2nov
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \fi
-
-
 
 % Some settings:
 \AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
@@ -55,87 +53,46 @@
 \setlength{\columnsep}{0cm} % set column seperation
 \makeatletter
 \let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
-\patchcmd{\ps@customFooterStyle}{\thepage}{
-    \color{gray}\textit{\small Hamish Phillips - Page \thepage{} of \pageref*{LastPage}}
-}{}{} % replace number by desired string
+\patchcmd{\ps@customFooterStyle}{\thepage}{ \color{gray}\textit{\small Hamish Phillips - Page \thepage{} of \pageref*{LastPage}} }{}{} % replace number by desired string
 \makeatother
 \pagestyle{customFooterStyle}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[
+\vspace{1pt}
+\titlerule]
 
 \titlespacing{\section}{
-    % left space:
-    -1pt
-}{
-    % top space:
-    0.3 cm
-}{
-    % bottom space:
-    0.2 cm
-} % section title spacing
+% left space:
+-1pt }{
+% top space:
+0.3 cm }{
+% bottom space:
+0.2 cm } % section title spacing
 
-\renewcommand\labelitemi{$\circ$} % custom bullet points
-\newenvironment{highlights}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=0.4 cm + 10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights
+\renewcommand{\labelitemi}{$\circ$} % custom bullet points
+\newenvironment{highlights}{ \begin{itemize}[ topsep=0.10 cm, parsep=0.10 cm, partopsep=0pt,
+itemsep=0pt, leftmargin=0.4 cm + 10pt ] }{ \end{itemize} } % new environment for highlights
 
-\newenvironment{highlightsforbulletentries}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights for bullet entries
+\newenvironment{highlightsforbulletentries}{ \begin{itemize}[ topsep=0.10 cm,
+parsep=0.10 cm, partopsep=0pt, itemsep=0pt, leftmargin=10pt ] }{ \end{itemize} } % new environment for highlights for bullet entries
 
+\newenvironment{onecolentry}{ \begin{adjustwidth}{ 0.2 cm + 0.00001 cm }{ 0.2 cm + 0.00001 cm }
+}{ \end{adjustwidth} } % new environment for one column entries
 
-\newenvironment{onecolentry}{
-    \begin{adjustwidth}{
-        0.2 cm + 0.00001 cm
-    }{
-        0.2 cm + 0.00001 cm
-    }
-}{
-    \end{adjustwidth}
-} % new environment for one column entries
-
-\newenvironment{twocolentry}[2][]{
-    \onecolentry
-    \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.5 cm}
-    \begin{paracol}{2}
-}{
-    \switchcolumn \raggedleft \secondColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for two column entries
+\newenvironment{twocolentry}[2][]{ \onecolentry \def\secondColumn{#2} \setcolumnwidth{\fill, 4.5 cm}
+\begin{paracol}{2} }{ \switchcolumn \raggedleft \secondColumn \end{paracol}
+\endonecolentry } % new environment for two column entries
 
 \newenvironment{header}{
-    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
-}{
-    \par\kern\topsep
-} % new environment for the header
+\setlength{\topsep}{0pt}
+\par\kern\topsep
+\centering
+\linespread{1.5} }{ \par\kern\topsep } % new environment for the header
 
 \newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
-  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
-    \put(
-        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
-        \LenToUnit{\paperheight-1.0 cm}
-    ){\vtop{{\null}\makebox[0pt][c]{
-         \small\color{gray}\textit{Last updated on \today}\hspace{\widthof{Last updated on \today}}
-    }}}%
-  }%
+\AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+\put( \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm}, \LenToUnit{\paperheight-1.0 cm} ){\vtop{{\null}\makebox[0pt][c]{ \small\color{gray}\textit{Last updated on \today}\hspace{\widthof{Last updated on \today}} }}}%
+}%
 }%
 
 % save the original href command in a new command:
@@ -144,14 +101,11 @@
 % new command for external links:
 \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
-
 \begin{document}
-    \newcommand{\AND}{\unskip
-        \cleaders\copy\ANDbox\hskip\wd\ANDbox
-        \ignorespaces
+    \newcommand{\AND}{\unskip \cleaders\copy\ANDbox\hskip\wd\ANDbox \ignorespaces
     }
-    \newsavebox\ANDbox
-    \sbox\ANDbox{}
+    \newsavebox{\ANDbox}
+    \sbox{\ANDbox}{}
 
     \placelastupdatedtext
     \begin{header}
@@ -160,7 +114,8 @@
         \vspace{0.3 cm}
 
         \normalsize
-        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Wellington, New Zealand 6022}%
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Wellington,
+        New Zealand 6022}%
         \kern 0.25 cm%
         \AND%
         \kern 0.25 cm%
@@ -171,8 +126,8 @@
         \mbox{\hrefWithoutArrow{tel:+64 20 408 55583 }{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}020 408 55583}}%
         \kern 0.25 cm%
         \AND%
-         \kern 0.25 cm%
-         \mbox{\hrefWithoutArrow{https://phillipsmusictech.co.nz/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}phillipsmusictech.co.nz}}%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://phillipsmusictech.co.nz/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}phillipsmusictech.co.nz}}%
         \kern 0.25 cm%
         \AND%
         \kern 0.25 cm%
@@ -185,36 +140,37 @@
 
     \vspace{0.3 cm - 0.3 cm}
 
-
     \section{About Me}
 
+    \begin{onecolentry}
+        %     I hold a Bachelor of Arts \& Science degree, majoring in Software Engineering and Music.
+        %     Over the past year, I have developed my technical and professional skills through my work at Wellington Hospital and contracting through my business Phillips Music \& Tech.
+        %     I take pride in my strong work ethic and consistently strive to produce work of the highest standard.
+        %     I thrive in a busy environment and have become highly skilled at managing my time, balancing multiple projects, including two jobs, my music commitments and interests.
+        %     I thrive on challenges, enjoy collaborating within a team, and take ownership of my individual responsibilities.
+        %       My substantial capacity for creative, critical, and computational thinking makes me a
+        % highly effective problem solver in the development of packages and the maintenance of existing systems. My passion for technology, commitment to excellence, and drive to learn make me a valuable addition to any team.
 
+        I hold a Bachelor of Arts \& Science degree from the University of Otago,
+        majoring in Software Engineering and Music. Since graduating, I have built
+        on that foundation to further develop my technical and professional skills
+        through my work as an Administrator at Wellington Hospital and as a Software
+        Engineer and Musician through my own business, Phillips Music \& Tech. Balancing
+        multiple projects across two jobs, music commitments and interests has
+        sharpened my ability to manage competing priorities without compromising
+        on quality. I bring strong creative and analytical thinking to every problem
+        I work on, whether that's designing a software solution for a client or
+        improving a workflow for a busy hospital team. I enjoy collaborating with
+        others, take real ownership of my responsibilities, and am always looking
+        for opportunities to grow.
+    \end{onecolentry}
 
-        
-        \begin{onecolentry}
-        
-%     I hold a Bachelor of Arts \& Science degree, majoring in Software Engineering and Music. 
-%     Over the past year, I have developed my technical and professional skills through my work at Wellington Hospital and contracting through my business Phillips Music \& Tech.
-%     I take pride in my strong work ethic and consistently strive to produce work of the highest standard.
-%     I thrive in a busy environment and have become highly skilled at managing my time, balancing multiple projects, including two jobs, my music commitments and interests.  
-%     I thrive on challenges, enjoy collaborating within a team, and take ownership of my individual responsibilities. 
-%       My substantial capacity for creative, critical, and computational thinking makes me a
-% highly effective problem solver in the development of packages and the maintenance of existing systems. My passion for technology, commitment to excellence, and drive to learn make me a valuable addition to any team.      
-        
-     I hold a Bachelor of Arts \& Science degree from the University of Otago, majoring in Software Engineering and Music. Since graduating, I have built on that foundation to further develop my technical and professional skills through my work as an Administrator at Wellington Hospital and as a Software Engineer and Musician through my own business, Phillips Music \& Tech. Balancing multiple projects across two jobs, music commitments and interests has sharpened my ability to manage competing priorities without compromising on quality. I bring strong creative and analytical thinking to every problem I work on, whether that's designing a software solution for a client or improving a workflow for a busy hospital team. I enjoy collaborating with others, take real ownership of my responsibilities, and am always looking for opportunities to grow.       
+    \vspace{0.2 cm}
 
-
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-
-    
     % \section{Key Attributes}
 
     % \begin{onecolentry}
     %     \begin{highlightsforbulletentries}
-
 
     %     \item \textbf{Time management }- I thrive in a busy environment and have become highly skilled at managing my time, balancing multiple projects, including two jobs, my music commitments and interests.
 
@@ -225,455 +181,457 @@
 
     \section{Technologies}
 
-        
     \begin{onecolentry}
-        \textbf{Languages:} Java, SQL, GraphQL, NoSQL, Vue.Js, ReactJS, Python, Django, HTML/CSS, TailwindCSS, \\LaTeX, NextJS, Tanstack
-        \end{onecolentry}
+        \textbf{Languages:} Java, SQL, GraphQL, NoSQL, Vue.Js, ReactJS, Python, Django,
+        HTML/CSS, TailwindCSS, \\LaTeX, NextJS, Tanstack
+    \end{onecolentry}
 
-        \vspace{0.2 cm}
+    \vspace{0.2 cm}
 
-        \begin{onecolentry}
-            \textbf{Technologies:} XCode, VS Code, IntelliJ, PostgreSQL, MySQL, Docker, AWS, Apache Camel, macOS, Windows, Linux, TinaCMS, DNN CMS, Vercel, Git
-        \end{onecolentry}
-        \vspace{0.4 cm}   
+    \begin{onecolentry}
+        \textbf{Technologies:} XCode, VS Code, IntelliJ, PostgreSQL, MySQL, Docker,
+        AWS, Apache Camel, macOS, Windows, Linux, TinaCMS, DNN CMS, Vercel, Git
+    \end{onecolentry}
+    \vspace{0.4 cm}
 
     \section{Projects}
 
+    \begin{twocolentry}
+        {
 
-    \begin{twocolentry}{
-
-        \href{https://sportsfield.co.nz}{Website Link}}
-            \textbf{Sportsfield}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Currently working on Sportsfield (sportsfield.co.nz), a full-stack web app that helps fans find local club, school and social sport, launched live in Wellington and the Hutt using TanStack Start and Supabase.
-                \item Developed an interactive map-based games finder with filters for sport, level, gender, date and distance, plus privacy-first "near me" search that keeps user location on the device.
-                \item Built a two-sided content model where clubs and schools list fixtures and registered fans report games, supported by user accounts, follows, saved games, alerts and shareable game cards.
-                \item Implemented server-rendered pages and server functions in TanStack Start, paired with TanStack Query for caching and background refetching, delivering fast, mobile-friendly performance.
-                \item Technologies: PostgreSQL, Supabase, Tanstack, TailwindCSS, Vercel.
-            \end{highlights}
-
-            \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-     \begin{twocolentry}{
-
-        \href{https://evautos.co.nz}{Website Link}}
-            \textbf{EV Autos}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built EV Autos, a full-stack workshop booking platform using TanStack Start, Router, Query, and Form with Zod validation, Clerk authentication, and Neon PostgreSQL/Drizzle ORM, delivering type-safe, end-to-end functionality from UI to database.
-                \item Engineered a concurrency-safe booking system with server-side re-validation of availability and blocked dates, preventing race conditions during simultaneous bookings while keeping client state responsive via TanStack Query caching.
-                \item Designed a protected admin dashboard for managing bookings, enquiries, and feedback, with real-time notifications and date-blocking controls, all implemented through a unified server-function layer for consistent, type-safe domain logic.
-                \item Technologies: PostgreSQL, Tanstack, TailwindCSS, Vercel.
-            \end{highlights}
-
-            \end{onecolentry}
-
-        \vspace{0.2 cm}
-        
-
-        % \begin{twocolentry}{
-
-        %    } \textbf{Travel Tracker}
-        % \end{twocolentry}
-
-        % \vspace{0.10 cm}
-        % \begin{onecolentry}
-        %     \begin{highlights}
-        %         \item Currently working on a much-needed replacement for a patient travel tracking spreadsheet. This system uses a centralised database with a modernised UI,  to make travel data more accessible, reliable, and efficient for patient travel coordinators at Wellington Hospital
-
-        %         \item Technologies: Java Springboot, PostgreSQL, Gradle, TailwindCSS, Vite/React.
-        %     \end{highlights}
-        % \end{onecolentry}
-
-        % \vspace{0.2 cm}
-
-    \begin{twocolentry}{
-            
-            
-       \href{https://github.com/hamtana/HPhillips-Website}{Github Link}}
-            \textbf{Phillips Music \& Tech}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Website developed for my business Phillips Music \& Tech, showcasing preivous and current projects.
-                \item Integrated with Resend API for email communications.
-                \item Technologies: Tanstack Start, Vercel, TailwindCSS
-            \end{highlights}
-        \end{onecolentry}
-        
-        \vspace{0.2 cm}
-
-        
-        \begin{twocolentry}{
-            
-            
-        \href{https://www.southernpaediatrics.co.nz/}{Website Link}}
-            \textbf{Southern Paediatrics}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Designed and built a website for a private Paediatric and Neonatology specialist based in Dunedin and Central Otago
-                \item The website is optimised to work on mobile, tablet and desktop platforms
-                \item Technologies: NextJS, TailwindCSS, Vercel.
-            \end{highlights}
-        \end{onecolentry}
-        
-        \vspace{0.2 cm}
-
-
-        \begin{twocolentry}{
-            \textit{\href{https://github.com/hamtana/ReviewEngine}{GitHub Link}}}
-            \textbf{Review Engine}
-        \end{twocolentry}
-        
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-        \begin{highlights}
-            \item Designed a light weight review-collection system to capture customer feedback before it reaches public platforms
-            \item Any reviews rated below three stars are prompted to send an email instead, allowing businesses to address issues directly and privately
-            \item Technologies: Docker, ReactJs, ExpressJs.
-        \end{highlights}
-        \end{onecolentry}
-
-         \vspace{0.2 cm}
-
-         % Pantry Pal Project
-        \begin{twocolentry}{
-
-            \href{https://github.com/hamtana/PantryPal}{Github Link}
-
-        } \textbf{Pantry Pal}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Worked with a team of five, using SCRUM to develop a pantry assistant. The web application allows users to add ingredients to a virtual pantry and incorporates AI to generate recipes.
-                \item The app runs on iOS, Android and through the web.
-                \item Technologies: Python, Django, ReactJs, SQL, Docker, Swift
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-
-     \section{Education}
-
-        \begin{twocolentry}{
-            
-            
-        \textit{March 2021 – Oct 2024}}
-            \textbf{University of Otago}
-
-            \textit{Bachelor of Arts and Science - Software Engineering and Music }
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item GPA: 6.8/9.0
-                \item \textbf{Coursework:} Cloud Computing Architecture, Applied Project, Enterprise Information Systems Infrastructure, Software Project Management, Web, Databases and Networks
-            \end{highlights}
-        \end{onecolentry}
-         \vspace{0.10 cm}
-
-        \begin{twocolentry}{
-
-        \textit{2014 - 2018}}
-        \textbf{Bayfield High School}--
-        {\textit{NCEA Level 3}}
-
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \textbf{NZ Full Drivers Licence - F,W,T,R endorsements.
-        } 
-    
-
-    
-    \section{Experience}
-    
-    
-
-      \begin{twocolentry}{
-        \textit{Wellington, NZ}   
-            
-        \textit{February 2025 - Present}
-        \textit{}}
-            \textbf{Software Engineer}
-
-            \textit{Phillips Music \& Tech}
-        \end{twocolentry}
-
-            \vspace{0.10 cm}
-            \begin{onecolentry}
-    Independent Software Engineer providing custom software solutions and technical consulting for clients.
-    
-    \vspace{0.2 cm}
-    
-    Responsibilities include:
-    
-    \begin{highlights}
-        \item \textbf{Software Design \& Development}: Design and build web and software applications tailored to client requirements
-        \item \textbf{System Maintenance}: Maintain and improve existing software systems and codebases
-        \item \textbf{Technical Problem Solving}: Identify and resolve technical issues across frontend and backend components
-        \item \textbf{Client Collaboration}: Work with clients to understand requirements and deliver technical solutions
-        \item \textbf{Testing \& Quality Assurance}: Test, debug, and refine software to ensure reliability and performance
-        \item \textbf{Technical Support}: Assist with ongoing technical support for clients
-        \item \textbf{DevOps}: Deploy and maintain applications using AWS, Docker, version control with Git and hosting on Vercel and my VPS.
-    \end{highlights} 
-            \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}
-      {Wellington, NZ \\ \textit{February 2025 – Present}}
-      {\textbf{Administrator} \\
-       \textit{Te Whatu Ora Health New Zealand – Integrated Operations Centre,\\ Wellington Regional Hospital}}
+        \href{https://sportsfield.co.nz}{Website Link}} \textbf{Sportsfield}
     \end{twocolentry}
-    
-    \vspace{0.2 cm}
-    
+
+    \vspace{0.10 cm}
     \begin{onecolentry}
-    \begin{highlights}
-      \item \textbf{Manage staffing:} Coordinate placement of nurses, healthcare assistants, and midwives
-      \item \textbf{Patient travel assistance:} Oversee travel arrangements for patients
-      \item \textbf{Administrative support:} Maintain systems, support Bureau and Duty Nurse Managers
-      \item \textbf{Process improvement:} Optimize workflows and enhance operational efficiency.
-    \end{highlights}
+        \begin{highlights}
+            \item Currently working on Sportsfield (sportsfield.co.nz), a full-stack
+            web app that helps fans find local club, school and social sport,
+            launched live in Wellington and the Hutt using TanStack Start and
+            Supabase. \item Developed an interactive map-based games finder with filters
+            for sport, level, gender, date and distance, plus privacy-first "near
+            me" search that keeps user location on the device. \item Built a two-sided
+            content model where clubs and schools list fixtures and registered
+            fans report games, supported by user accounts, follows, saved games,
+            alerts and shareable game cards. \item Implemented server-rendered pages
+            and server functions in TanStack Start, paired with TanStack Query
+            for caching and background refetching, delivering fast, mobile-friendly
+            performance. \item Technologies: PostgreSQL, Supabase, Tanstack, TailwindCSS,
+            Vercel.
+        \end{highlights}
     \end{onecolentry}
 
- 
+    \vspace{0.2 cm}
 
+    \begin{twocolentry}
+        {
+
+        \href{https://evautos.co.nz}{Website Link}} \textbf{EV Autos}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Built EV Autos, a full-stack workshop booking platform using
+            TanStack Start, Router, Query, and Form with Zod validation, Clerk
+            authentication, and Neon PostgreSQL/Drizzle ORM, delivering type-safe,
+            end-to-end functionality from UI to database. \item Engineered a
+            concurrency-safe booking system with server-side re-validation of
+            availability and blocked dates, preventing race conditions during simultaneous
+            bookings while keeping client state responsive via TanStack Query caching.
+            \item Designed a protected admin dashboard for managing bookings, enquiries,
+            and feedback, with real-time notifications and date-blocking controls,
+            all implemented through a unified server-function layer for
+            consistent, type-safe domain logic. \item Technologies: PostgreSQL,
+            Tanstack, TailwindCSS, Vercel.
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    % \begin{twocolentry}{
+
+    %    } \textbf{Travel Tracker}
+    % \end{twocolentry}
+
+    % \vspace{0.10 cm}
+    % \begin{onecolentry}
+    %     \begin{highlights}
+    %         \item Currently working on a much-needed replacement for a patient travel tracking spreadsheet. This system uses a centralised database with a modernised UI,  to make travel data more accessible, reliable, and efficient for patient travel coordinators at Wellington Hospital
+
+    %         \item Technologies: Java Springboot, PostgreSQL, Gradle, TailwindCSS, Vite/React.
+    %     \end{highlights}
+    % \end{onecolentry}
+
+    % \vspace{0.2 cm}
+
+    \begin{twocolentry}
+        {
+
+        \href{https://github.com/hamtana/HPhillips-Website}{Github Link}} \textbf{Phillips
+        Music \& Tech}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Website developed for my business Phillips Music \& Tech,
+            showcasing preivous and current projects. \item Integrated with Resend
+            API for email communications. \item Technologies: Tanstack Start,
+            Vercel, TailwindCSS
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{twocolentry}
+        {
+
+        \href{https://www.southernpaediatrics.co.nz/}{Website Link}} \textbf{Southern
+        Paediatrics}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Designed and built a website for a private Paediatric and Neonatology
+            specialist based in Dunedin and Central Otago \item The website is optimised
+            to work on mobile, tablet and desktop platforms \item Technologies: NextJS,
+            TailwindCSS, Vercel.
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{twocolentry}
+        { \textit{\href{https://github.com/hamtana/ReviewEngine}{GitHub Link}}} \textbf{Review
+        Engine}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Designed a light weight review-collection system to capture customer
+            feedback before it reaches public platforms \item Any reviews rated below
+            three stars are prompted to send an email instead, allowing
+            businesses to address issues directly and privately \item
+            Technologies: Docker, ReactJs, ExpressJs.
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    % Pantry Pal Project
+    \begin{twocolentry}
+        {
+
+        \href{https://github.com/hamtana/PantryPal}{Github Link}
+
+        } \textbf{Pantry Pal}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Worked with a team of five, using SCRUM to develop a pantry
+            assistant. The web application allows users to add ingredients to a virtual
+            pantry and incorporates AI to generate recipes. \item The app runs
+            on iOS, Android and through the web. \item Technologies: Python,
+            Django, ReactJs, SQL, Docker, Swift
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}
+        {
+
+        \textit{March 2021 – Oct 2024}} \textbf{University of Otago}
+
+        \textit{Bachelor of Arts and Science - Software Engineering and Music }
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item GPA: 6.8/9.0 \item \textbf{Coursework:} Cloud Computing Architecture,
+            Applied Project, Enterprise Information Systems Infrastructure,
+            Software Project Management, Web, Databases and Networks
+        \end{highlights}
+    \end{onecolentry}
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}
+        {
+
+        \textit{2014 - 2018}} \textbf{Bayfield High School}--
+        {\textit{NCEA Level 3}}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \textbf{NZ Full Drivers Licence - F,W,T,R endorsements. }
+
+    \section{Experience}
+
+    \begin{twocolentry}
+        { \textit{Wellington, NZ}
+
+        \textit{February 2025 - Present} \textit{}} \textbf{Software Engineer}
+
+        \textit{Phillips Music \& Tech}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        Independent Software Engineer providing custom software solutions and technical
+        consulting for clients.
+
+        \vspace{0.2 cm}
+
+        Responsibilities include:
+
+        \begin{highlights}
+            \item \textbf{Software Design \& Development}: Design and build web and
+            software applications tailored to client requirements \item \textbf{System
+            Maintenance}: Maintain and improve existing software systems and codebases
+            \item \textbf{Technical Problem Solving}: Identify and resolve technical
+            issues across frontend and backend components \item \textbf{Client
+            Collaboration}: Work with clients to understand requirements and deliver
+            technical solutions \item \textbf{Testing \& Quality Assurance}: Test,
+            debug, and refine software to ensure reliability and performance \item
+            \textbf{Technical Support}: Assist with ongoing technical support for
+            clients \item \textbf{DevOps}: Deploy and maintain applications using
+            AWS, Docker, version control with Git and hosting on Vercel and my VPS.
+        \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{twocolentry}
+        {Wellington, NZ \\ \textit{February 2025 – Present}} {\textbf{Administrator} \\ \textit{Te Whatu Ora Health New Zealand – Integrated Operations Centre,\\ Wellington Regional Hospital}}
+    \end{twocolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{Manage staffing:} Coordinate placement of nurses, healthcare
+            assistants, and midwives \item \textbf{Patient travel assistance:} Oversee
+            travel arrangements for patients \item \textbf{Administrative
+            support:} Maintain systems, support Bureau and Duty Nurse Managers \item
+            \textbf{Process improvement:} Optimize workflows and enhance
+            operational efficiency.
+        \end{highlights}
+    \end{onecolentry}
 
     \newpage
 
     \section{Additional Experience}
 
     % Marketing Coordinator Job History
-    \begin{twocolentry}{
-    \textit{Dunedin, NZ}   
-        
-    \textit{August 2022 - February 2025}
-    \textit{}}
-        \textbf{Marketing Coordinator}
-        
+    \begin{twocolentry}
+        { \textit{Dunedin, NZ}
+
+        \textit{August 2022 - February 2025} \textit{}} \textbf{Marketing
+        Coordinator}
+
         \textit{Nichol's Garden Group Ltd - Part Time}
     \end{twocolentry}
     \vspace{0.10 cm}
     \begin{onecolentry}
         \begin{highlights}
-            \item \textbf{Website Management}: Oversaw product uploads, updates, and deletions; provided technical support and assessed future development opportunities
-            \item \textbf{Social Media \& SEO}: Coordinated social media and print asset strategy across Nichol's Garden, Pet, and Landscape Centres; ensured SEO best practices and managed Google Ad campaigns
+            \item \textbf{Website Management}: Oversaw product uploads, updates, and
+            deletions; provided technical support and assessed future
+            development opportunities \item \textbf{Social Media \& SEO}:
+            Coordinated social media and print asset strategy across Nichol's
+            Garden, Pet, and Landscape Centres; ensured SEO best practices and managed
+            Google Ad campaigns
         \end{highlights}
     \end{onecolentry}
 
     \vspace{0.2 cm}
 
-    \begin{twocolentry}{
-    {\textit{Dunedin, NZ}}    
-        
-   \textit{July 2024 - Oct 2024 }}
-        \textbf{Tutor/Lab Demonstrator}
-        
+    \begin{twocolentry}
+        { {\textit{Dunedin, NZ}}
+
+        \textit{July 2024 - Oct 2024 }} \textbf{Tutor/Lab Demonstrator}
+
         \textit{University of Otago}
     \end{twocolentry}
     \vspace{0.10 cm}
     \begin{onecolentry}
         \begin{highlights}
-            \item Tutored a second-year Information Science paper, assisting students with debugging applications built in Java, Vue.js, Java Servlets, and JSP.
+            \item Tutored a second-year Information Science paper, assisting
+            students with debugging applications built in Java, Vue.js, Java
+            Servlets, and JSP.
         \end{highlights}
     \end{onecolentry}
 
     \vspace{0.2 cm}
 
-    \begin{twocolentry}{
-    {\textit{Dunedin, NZ}}    
-        
-   \textit{2019-2022} }
-        \textbf{Web Administrator}
-        
+    \begin{twocolentry}
+        { {\textit{Dunedin, NZ}}
+
+        \textit{2019-2022} } \textbf{Web Administrator}
+
         \textit{Tomahawk Lagoon Citizen Science Team}
     \end{twocolentry}
     \vspace{0.10 cm}
     \begin{onecolentry}
         \begin{highlights}
-            \item Built and maintained a website to compile and present water quality data for a local citizen science group.
+            \item Built and maintained a website to compile and present water quality
+            data for a local citizen science group.
         \end{highlights}
     \end{onecolentry}
 
     \vspace{0.2 cm}
 
     \begin{onecolentry}
-        \textbf{Also:} Musician \& Band Leader, DownsideUp (Nov 2024 - present) \textbar\ Sound Technician, University of Otago (Mar - Oct 2024) \textbar\ Retail Assistant / Casual, Nichol's Garden Group Ltd (Aug 2018 - Aug 2022)
+        \textbf{Also:} Musician \& Band Leader, DownsideUp (Nov 2024 - present) \textbar\ Sound
+        Technician, University of Otago (Mar - Oct 2024) \textbar\ Retail
+        Assistant / Casual, Nichol's Garden Group Ltd (Aug 2018 - Aug 2022)
     \end{onecolentry}
 
+    % \section{Transferable Skills}
 
-% \section{Transferable Skills}
+    % \begin{onecolentry}
+    %     \textbf{\textit{Leadership}}
+    %     \begin{highlights}
+    %         \item Introducing process improvements within the Wellington Hospital to reduce administrative workload and improve effiency for staffing allocation and uniform distribution.
+    %         \item Led a small team to plan and execute marketing strategies for Nichol’s Garden, Pet, and Landscape Centres in collaboration with staff and designers.
+    %         \item Maintained consistent communication across Otago/Southland stores to align advertising and merchandising efforts.
+    %         \item Managed the organisation’s image across print and digital platforms.
+    %     \end{highlights}
+    %     \vspace{0.2 cm}
 
-% \begin{onecolentry}
-%     \textbf{\textit{Leadership}}
-%     \begin{highlights}
-%         \item Introducing process improvements within the Wellington Hospital to reduce administrative workload and improve effiency for staffing allocation and uniform distribution.
-%         \item Led a small team to plan and execute marketing strategies for Nichol’s Garden, Pet, and Landscape Centres in collaboration with staff and designers.
-%         \item Maintained consistent communication across Otago/Southland stores to align advertising and merchandising efforts.
-%         \item Managed the organisation’s image across print and digital platforms.
-%     \end{highlights}
-%     \vspace{0.2 cm}
+    %     \textbf{\textit{Problem Solving}}
+    %     \begin{highlights}
+    %         \item Working with clients to design and build custom software solutions that meet their specific needs and requirements.
+    %         \item Diagnosed technical issues, updated website content, and adapted imagery as needed for Nichol's.
+    %         \item Interpreted management needs and collaborated with developers to improve user experience.
+    %         \item Assisted students in debugging code and understanding complex problems as a tutor.
 
-%     \textbf{\textit{Problem Solving}}
-%     \begin{highlights}
-%         \item Working with clients to design and build custom software solutions that meet their specific needs and requirements.
-%         \item Diagnosed technical issues, updated website content, and adapted imagery as needed for Nichol's.
-%         \item Interpreted management needs and collaborated with developers to improve user experience.
-%         \item Assisted students in debugging code and understanding complex problems as a tutor.
+    %     \end{highlights}
+    %     \vspace{0.2 cm}
 
-%     \end{highlights}
-%     \vspace{0.2 cm}
+    %     \textbf{\textit{Adaptability}}
+    %     \begin{highlights}
+    %         \item Adapted quickly across departments including Marketing, Dispatch, and Garden sectors.
+    %         \item Acted as a liaison between managers and developers to deliver practical, future-proof web solutions.
+    %         \item Respond effectively to rapidly changing situations at Wellington Hospital.
+    %         \item
+    %     \end{highlights}
 
-%     \textbf{\textit{Adaptability}}
-%     \begin{highlights}
-%         \item Adapted quickly across departments including Marketing, Dispatch, and Garden sectors.
-%         \item Acted as a liaison between managers and developers to deliver practical, future-proof web solutions.
-%         \item Respond effectively to rapidly changing situations at Wellington Hospital.
-%         \item 
-%     \end{highlights}
+    % \end{onecolentry}
 
+    % \vspace{0.4cm}
 
-% \end{onecolentry}
+    % \section{Technical Skills}
 
-% \vspace{0.4cm}
+    % \begin{onecolentry}
 
+    %     \textbf{\textit{Programming Language Proficiency}}
+    %     \begin{highlights}
+    %         \item 5+ years’ experience in Java and JavaScript for application and web development, including work with Apache Camel.
+    %         \item Maintained websites and managed content using DNN-based CMS (e.g., \hrefWithoutArrow{https://nichols.co.nz}{nichols.co.nz}).
+    %         \item Worked  with a variety of Javascript frameworks, including ReactJS, Vue.Js, NextJs and Tanstack, to build dynamic web applications.
+    %     \end{highlights}
+    %     \vspace{0.2 cm}
 
-% \section{Technical Skills}
+    %     % \textbf{\textit{Database Administration}}
+    %     % \begin{highlights}
+    %     %     \item Experienced with both SQL and NoSQL systems across multiple university projects.
+    %     %     \item Used PostgreSQL for data warehousing and as a backend for web applications.
+    %     %     \item Proficient in managing data using MongoDB.
+    %     % \end{highlights}
+    %     % \vspace{0.2 cm}
 
-% \begin{onecolentry}
+    %     \textbf{\textit{Cloud Computing \& DevOps}}
+    %     \begin{highlights}
+    %         \item Developed and deployed applications using AWS services, including EC2 and S3.
+    %         \item Used Docker for containerisation of applications during development and deployment.
+    %         \item Familiar with CI/CD pipelines, version control with Git, and hosting platforms like Vercel.
+    %         \item Deployed and maintained web applications to a self-hosted VPS using Nginx and Docker.
+    %     \end{highlights}
+    %     \vspace{0.2 cm}
 
-%     \textbf{\textit{Programming Language Proficiency}}
-%     \begin{highlights}
-%         \item 5+ years’ experience in Java and JavaScript for application and web development, including work with Apache Camel.
-%         \item Maintained websites and managed content using DNN-based CMS (e.g., \hrefWithoutArrow{https://nichols.co.nz}{nichols.co.nz}).
-%         \item Worked  with a variety of Javascript frameworks, including ReactJS, Vue.Js, NextJs and Tanstack, to build dynamic web applications.
-%     \end{highlights}
-%     \vspace{0.2 cm}
+    %     \textbf{\textit{Technical Support}}
+    %     \begin{highlights}
+    %         \item Provided on-demand support at Nichol’s, resolving technical issues for staff and customers.
+    %         \item Diagnosed and resolved e-commerce problems by modelling and testing user flows.
+    %         \item Provided support for colleagues working at the hospital, assisting with their day to day needs.
+    %     \end{highlights}
 
-%     % \textbf{\textit{Database Administration}}
-%     % \begin{highlights}
-%     %     \item Experienced with both SQL and NoSQL systems across multiple university projects.
-%     %     \item Used PostgreSQL for data warehousing and as a backend for web applications.
-%     %     \item Proficient in managing data using MongoDB.
-%     % \end{highlights}
-%     % \vspace{0.2 cm}
+    % \end{onecolentry}
 
-%     \textbf{\textit{Cloud Computing \& DevOps}}
-%     \begin{highlights}
-%         \item Developed and deployed applications using AWS services, including EC2 and S3.
-%         \item Used Docker for containerisation of applications during development and deployment.
-%         \item Familiar with CI/CD pipelines, version control with Git, and hosting platforms like Vercel.
-%         \item Deployed and maintained web applications to a self-hosted VPS using Nginx and Docker.
-%     \end{highlights}
-%     \vspace{0.2 cm}
+    % \newpage
 
-%     \textbf{\textit{Technical Support}}
-%     \begin{highlights}
-%         \item Provided on-demand support at Nichol’s, resolving technical issues for staff and customers.
-%         \item Diagnosed and resolved e-commerce problems by modelling and testing user flows.
-%         \item Provided support for colleagues working at the hospital, assisting with their day to day needs.
-%     \end{highlights}
+    \section{References}
+    \begin{samepage}
+        \begin{twocolentry}
+            {
 
-% \end{onecolentry}
+            \textit{General Manager} \textit{Nichol's Garden Group} } \textbf{Rhys
+            Gibbs}
+            \newline
+            \mbox{\hrefWithoutArrow{tel:+64274713569}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}027 471 3569}}
+            \vspace{0.1 cm}
+            \newline
+            \mbox{\hrefWithoutArrow{mailto:rhys@nicholsgroup.co.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}rhys@nicholsgroup.co.nz}}
+        \end{twocolentry}
 
-% \newpage
+        \vspace{0.2 cm}
+        \begin{twocolentry}
+            { \textit{Associate Charge Nurse Manager}
 
-\section{References}
-\begin{samepage}
-\begin{twocolentry}{
+            \textit{Wellington Hospital} } \textbf{Llanell Maarman}
+            \vspace{0.1 cm}
+            \newline
+            \mbox{\hrefWithoutArrow{tel:+64272395898}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{027 239 5898}}}
+            \vspace{0.1 cm}
+            \\
+            \mbox{\hrefWithoutArrow{mailto:llanell.maarman@ccdhb.org.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}llanell.maarman@ccdhb.org.nz}}
+        \end{twocolentry}
 
-\textit{General Manager} 
+        \vspace{0.2 cm}
+        \begin{twocolentry}
+            { \textit{Co-Owner}
 
-\textit{Nichol's Garden Group}
-}
-\textbf{Rhys Gibbs}
-\vspace{0.1 cm}
-\newline
-    \
-       \mbox{\hrefWithoutArrow{tel:+64274713569}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}027 471 3569}}
-        \vspace{0.1 cm}
-       \newline
-        \mbox{\hrefWithoutArrow{mailto:rhys@nicholsgroup.co.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}rhys@nicholsgroup.co.nz}}
-    
-\end{twocolentry}
+            \textit{EV Autos} } \textbf{Azaria Durant}
+            \vspace{0.1 cm}
+            \newline
+            \mbox{\hrefWithoutArrow{tel:+64273479549}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{027 347 9549}}}
+            \vspace{0.1 cm}
+            \\
+            \mbox{\hrefWithoutArrow{mailto:azariadurant@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}azariadurant@gmail.com}}
+        \end{twocolentry}
 
-\vspace{0.2 cm}
-\begin{twocolentry}{
-\textit{Associate Charge Nurse Manager}
+        \vspace{0.2 cm}
+        \begin{twocolentry}
+            { \textit{Prinipal}
 
-\textit{Wellington Hospital}
-}
-\textbf{Llanell Maarman}
-\vspace{0.1 cm}
-\newline
-    \mbox{\hrefWithoutArrow{tel:+64272395898}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{027 239 5898}}}
-    \vspace{0.1 cm}
-    \\
-    \mbox{\hrefWithoutArrow{mailto:llanell.maarman@ccdhb.org.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}llanell.maarman@ccdhb.org.nz}}
+            \textit{Sacred Heart College Lower Hutt} } \textbf{Katrina Kerr-Bell}
+            \vspace{0.1 cm}
+            \newline
+            \mbox{\hrefWithoutArrow{tel:+64273479549}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{027 347 9549}}}
+        \end{twocolentry}
 
+        % \begin{twocolentry}{
 
+        % \textit{Senior Professional Practice Fellow}
 
-\end{twocolentry}
+        % \textit{University of Otago}
+        % }
+        % \textbf{Mark George
+        % }\vspace{0.1 cm}
+        % \newline
+        %     \mbox{\hrefWithoutArrow{tel:+6434795282}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{(03) 479 5282}}}
+        %     \vspace{0.1 cm}
+        %     \\
+        %      \mbox{\hrefWithoutArrow{mailto:mark.george@otago.ac.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}mark.george@otago.ac.nz}}
 
-\vspace{0.2 cm}  
-\begin{twocolentry}{
-\textit{Co-Owner}
-
-\textit{EV Autos}
-}
-\textbf{Azaria Durant}
-\vspace{0.1 cm}
-\newline
-    \mbox{\hrefWithoutArrow{tel:+64273479549}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{027 347 9549}}}
-    \vspace{0.1 cm}
-    \\
-    \mbox{\hrefWithoutArrow{mailto:azariadurant@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}azariadurant@gmail.com}}
-
-
-    
-    
-\end{twocolentry}
-
-
-
-% \begin{twocolentry}{
-
-% \textit{Senior Professional Practice Fellow}
-
-% \textit{University of Otago}
-% }
-% \textbf{Mark George
-% }\vspace{0.1 cm}
-% \newline
-%     \mbox{\hrefWithoutArrow{tel:+6434795282}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13 cm}{(03) 479 5282}}}
-%     \vspace{0.1 cm}
-%     \\
-%      \mbox{\hrefWithoutArrow{mailto:mark.george@otago.ac.nz}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13 cm}mark.george@otago.ac.nz}}
-  
-% \end{twocolentry}
-
-
-\end{samepage}
-
-
+        % \end{twocolentry}
+    \end{samepage}
 \end{document}
